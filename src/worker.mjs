@@ -158,7 +158,7 @@ async function handleCompletions (req, apiKey) {
     case model.endsWith(":search"):
       model = model.substring(0, model.length - 7);
       // eslint-disable-next-line no-fallthrough
-    case req.model.endsWith("-search-preview"):
+    case (typeof req.model === "string" && req.model.endsWith("-search-preview")):
       body.tools = body.tools || [];
       body.tools.push({googleSearch: {}});
   }
